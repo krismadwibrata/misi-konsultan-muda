@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi Konsultan Muda</title>
+<meta name="claude:search" content="Game kuis interaktif berbahasa Indonesia tentang proposal bisnis, rilis berita, dan pitching. Pemain menjadi konsultan muda di agensi fiktif dan menyelesaikan enam misi: memilah laporan dan proposal, mengubah fitur menjadi manfaat, menyusun rilis berita piramida terbalik, memilih kalimat rilis, mengurutkan pitch deck, dan merakit elevator pitch. Tampilan papan permainan biru ultramarin dengan skor, bintang, dan pembahasan di tiap jawaban.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--mute:light-dark(#5d6270,#a3a7bd);--line:light-dark(#dfe1e8,#2a2d44);--card:light-dark(#f4f5f9,#161829);--ul:#1d2bd8;--ul2:light-dark(#1d2bd8,#7d87ff);--ok:light-dark(#0f7a4a,#46d39a);--bad:light-dark(#c2361b,#ff8a70);--gold:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ul);color:#fff;padding:20px 16px 0}
+.hw{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:end}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:8px 0 18px;color:#d9dcff;max-width:560px}
+.hud{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.pill b{color:var(--gold)}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hw{grid-template-columns:1fr}header svg{max-width:240px;margin:auto}}
+</style>
+<header>
+ <div class="hw">
+  <div>
+   <h1>Misi Konsultan Muda</h1>
+   <p>Hari pertamamu di agensi Kodekita. Selesaikan enam misi tentang proposal, rilis berita, dan pitching untuk naik jabatan.</p>
+   <div class="hud"><span class="pill">Misi <b id="hm">1</b>/6</span><span class="pill">Skor <b id="hs">0</b></span><span class="pill">Jabatan: <b id="hr">Magang</b></span></div>
+  </div>
+  <svg viewBox="0 0 300 190" aria-hidden="true">
+   <rect x="10" y="150" width="280" height="14" rx="4" fill="#0f1a8f"/>
+   <rect x="30" y="164" width="10" height="26" fill="#0f1a8f"/><rect x="260" y="164" width="10" height="26" fill="#0f1a8f"/>
+   <g transform="rotate(-6 80 110)"><rect x="40" y="70" width="80" height="80" rx="4" fill="#fff"/><rect x="50" y="82" width="50" height="7" rx="3" fill="#1d2bd8"/><rect x="50" y="96" width="60" height="4" rx="2" fill="#c9cdf5"/><rect x="50" y="106" width="56" height="4" rx="2" fill="#c9cdf5"/><rect x="50" y="116" width="60" height="4" rx="2" fill="#c9cdf5"/><rect x="50" y="130" width="34" height="10" rx="3" fill="#ffc83d"/></g>
+   <text x="58" y="66" font-family="Inter" font-size="11" font-weight="700" fill="#fff" transform="rotate(-6 80 110)">PROPOSAL</text>
+   <rect x="128" y="96" width="62" height="54" rx="4" fill="#ffc83d"/><rect x="136" y="106" width="46" height="6" rx="3" fill="#14110f"/><rect x="136" y="118" width="40" height="4" rx="2" fill="#7a5a00"/><rect x="136" y="127" width="44" height="4" rx="2" fill="#7a5a00"/><text x="134" y="92" font-family="Inter" font-size="10" font-weight="700" fill="#fff">RILIS</text>
+   <rect x="208" y="40" width="70" height="46" rx="5" fill="#fff"/><rect x="216" y="70" width="10" height="10" fill="#1d2bd8"/><rect x="230" y="60" width="10" height="20" fill="#1d2bd8"/><rect x="244" y="50" width="10" height="30" fill="#ffc83d"/><rect x="240" y="86" width="6" height="64" fill="#fff"/><rect x="226" y="144" width="34" height="6" rx="3" fill="#fff"/><text x="216" y="34" font-family="Inter" font-size="10" font-weight="700" fill="#fff">PITCH</text>
+   <circle cx="250" cy="20" r="6" fill="#ffc83d"/>
+  </svg>
+ </div>
+</header>
+
+<style>
+main{max-width:1100px;margin:auto;padding:22px 16px 48px}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:22px}
+.track div{height:8px;border-radius:4px;background:var(--line)}
+.track .on{background:var(--ul2)}.track .done{background:var(--gold)}
+.stage{background:var(--card);border-radius:18px;padding:22px clamp(16px,3vw,34px)}
+.kick{color:var(--ul2);font-weight:700;font-size:14px;margin:0 0 6px}
+.stage h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.q{font-size:19px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:12px 16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--ul2)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ul);color:#fff;font-weight:700;font-size:14px;margin-right:10px;vertical-align:middle}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{border:0;padding:16px;font-weight:700;font-size:18px;color:#fff}
+.b1{background:var(--ul)}.b2{background:#14110f}
+:root[data-theme=dark] .b2{background:#3a3d58}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .b2{background:#3a3d58}}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:5px solid var(--ok)}
+.fb.no{border-left-color:var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.go{background:var(--ul);color:#fff;border:0;padding:10px 22px;font-weight:700}
+.go:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink);padding:8px 18px}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+.card-doc{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:16px;font-size:18px;margin-bottom:14px}
+.end{text-align:center;padding:10px 0}
+.stars{font-size:44px;letter-spacing:6px;color:var(--gold);margin:10px 0}
+.recap{text-align:left;display:grid;gap:8px;margin:20px 0}
+.recap div{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:10px;padding:10px 14px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<main>
+ <div class="track" id="track"></div>
+ <section class="stage" id="stage" aria-live="polite"></section>
+ <p class="note">Contoh nama usaha dan angka dalam game ini fiktif, dibuat untuk latihan materi Pertemuan 10.</p>
+</main>
+
+<script>
+{
+const M=[
+ {t:"Laporan atau Proposal?",k:"Misi 1",lead:"Pilah dokumen yang masuk ke meja agensi. Ingat: laporan menjelaskan yang sudah terjadi, proposal meyakinkan pembaca untuk menyetujui yang akan dilakukan.",type:"sort",a:"Laporan",b:"Proposal",items:[
+  ["Rekap jumlah tiket keluhan pelanggan minggu ini","Laporan","Merangkum fakta yang sudah terjadi tanpa meminta keputusan: laporan informasi."],
+  ["Usulan membangun sistem antrean daring untuk klinik, lengkap dengan biaya dan jadwal","Proposal","Menawarkan rencana yang akan dikerjakan dan meminta persetujuan klinik."],
+  ["Analisis penyebab turunnya penjualan kuartal III beserta rekomendasinya","Laporan","Ini laporan analitis: menganalisis yang sudah terjadi lalu memberi rekomendasi."],
+  ["Pengajuan pinjaman modal ke bank untuk membuka usaha baru","Proposal","Bab 4 menyebut proposal pinjaman ke bank sebagai cara memperoleh sumber dana."],
+  ["Laporan kemajuan proyek aplikasi kasir minggu ke-6","Laporan","Laporan kemajuan (progress report) melaporkan status pekerjaan yang sedang berjalan."],
+  ["Penawaran jasa pembuatan website kepada toko kue yang belum pernah meminta","Proposal","Proposal tidak diminta (unsolicited): diajukan atas inisiatif sendiri."]]},
+ {t:"Fitur Jadi Manfaat",k:"Misi 2",lead:"Klien tidak membeli fitur, mereka membeli manfaat. Pilih kalimat yang paling meyakinkan untuk pemilik toko.",type:"mc",items:[
+  ["Fitur: laporan penjualan otomatis harian",["Ibu tidak perlu lagi merekap penjualan setiap malam","Laporan dibuat dengan teknologi cloud terbaru","Laporan tersedia dalam mode gelap"],0,"Manfaat ditulis dari sudut pandang pembaca (7C: consideration): waktu Ibu jadi hemat."],
+  ["Fitur: notifikasi WhatsApp ke pelanggan",["Terhubung dengan API WhatsApp Business","Pelanggan tahu pesanan siap tanpa harus menelepon","Notifikasi bisa diatur sampai 20 jenis"],1,"Pilihan lain hanya mengulang fitur dengan istilah teknis."],
+  ["Fitur: data tersimpan di cloud",["Server kami berada di luar negeri","Memakai enkripsi AES-256","Data tetap aman walau HP hilang atau rusak"],2,"Istilah teknis seperti AES-256 tidak berarti apa-apa bagi pemilik toko; risiko kehilangan data justru bermakna."],
+  ["Fitur: dashboard stok",["Tidak kehabisan barang saat pembeli sedang ramai","Dashboard memakai grafik interaktif","Dashboard dapat dibuka di laptop"],0,"Manfaat menjawab masalah nyata pembaca: kehilangan penjualan karena stok habis."]]},
+ {t:"Susun Rilis Berita",k:"Misi 3",lead:"Wartawan memotong rilis dari bawah. Ketuk paragraf sesuai urutan piramida terbalik: paling penting di atas.",type:"order",items:[
+  ["Purwokerto, 28 Desember 2026 — KosKu meluncurkan fitur tagihan otomatis untuk membantu pemilik kos menagih sewa lewat WhatsApp.","Teras berita (lead) menjawab 5W+1H di paragraf pertama."],
+  ["Sejak uji coba September, 200 pemilik kos telah memakai fitur ini dan keterlambatan pembayaran turun 40%.","Rincian dan data pendukung."],
+  ["\"Banyak pemilik kos kami sudah sepuh, jadi fitur ini cukup dipakai lewat WhatsApp,\" ujar Rina Lestari, pendiri KosKu.","Kutipan dari pimpinan atau pihak terkait."],
+  ["Fitur ini gratis selama tiga bulan pertama. Pendaftaran melalui kosku.id.","Informasi tambahan: cara mendapatkan produk."],
+  ["Tentang KosKu — aplikasi pengelolaan rumah kos yang berdiri pada 2025 di Purwokerto.","Boilerplate selalu di akhir, sebelum kontak media."]]},
+ {t:"Iklan atau Rilis?",k:"Misi 4",lead:"Rilis berita harus bernilai berita, objektif, dan memakai sudut pandang orang ketiga. Pilih kalimat yang pantas masuk rilis.",type:"mc",items:[
+  ["Kalimat pembuka mana yang cocok untuk rilis?",["KosKu, aplikasi kos tercanggih se-Indonesia!","KosKu meluncurkan fitur tagihan otomatis bagi pemilik kos di Purwokerto."],1,"Pujian kosong seperti \"tercanggih\" adalah gaya iklan, bukan berita."],
+  ["Sudut pandang mana yang tepat?",["KosKu meluncurkan fitur baru pada Senin (28/12).","Kami dengan bangga meluncurkan fitur baru!"],0,"Rilis memakai orang ketiga; kata \"kami\" hanya muncul di dalam kutipan."],
+  ["Bukti mana yang layak dimuat?",["Ribuan orang sudah jatuh cinta pada fitur ini!","Sejak September, 200 pemilik kos memakai fitur ini."],1,"Angka yang spesifik dan dapat dicek (7C: concreteness) lebih dipercaya wartawan."],
+  ["Penutup mana yang tepat?",["Kontak media: Dimas, Humas KosKu, humas@kosku.id","Segera hubungi kami sebelum promo berakhir!"],0,"Rilis diakhiri boilerplate dan kontak media, bukan ajakan membeli."]]},
+ {t:"Pitch Deck Berantakan",k:"Misi 5",lead:"Slide pitch tercampur sebelum tampil di depan investor. Ketuk slide sesuai urutan yang meyakinkan.",type:"order",items:[
+  ["Masalah: siapa yang mengalami dan seberapa besar","Pitch dibuka dengan masalah, bukan dengan perkenalan panjang."],
+  ["Solusi: produk dan cara kerjanya","Setelah masalah terasa nyata, tunjukkan solusinya."],
+  ["Bukti: uji coba, jumlah pengguna, mitra","Bukti membuat solusi dipercaya."],
+  ["Tim: mengapa tim ini mampu","Investor menilai siapa yang akan menjalankan."],
+  ["Permintaan: dana, mitra, atau uji coba yang diminta","Akhiri dengan permintaan yang jelas, bukan \"sekian dan terima kasih\"."]]},
+ {t:"Rakit Elevator Pitch",k:"Misi 6",lead:"Kamu bertemu calon investor di lift. Waktumu 60 detik. Pilih kalimat terbaik untuk tiap bagian pitch.",type:"mc",items:[
+  ["Kalimat 1 — Masalah",["Aplikasi kami dibuat dengan Flutter dan Firebase.","Banyak pemilik kos lanjut usia masih mencatat pembayaran di buku dan sering lupa menagih.","Kami tim mahasiswa yang sangat bersemangat."],1,"Mulai dari masalah pendengar, bukan dari teknologi atau diri sendiri."],
+  ["Kalimat 2 — Solusi",["KosKu mengirim tagihan dan mencatat pembayaran otomatis lewat WhatsApp.","KosKu adalah aplikasi revolusioner yang akan mengubah dunia.","KosKu memiliki 25 fitur canggih."],0,"Satu kalimat jelas tentang apa yang dilakukan produk."],
+  ["Kalimat 3 — Bukti",["Kami yakin semua orang akan menyukainya.","Teman-teman kami bilang aplikasinya bagus.","Dalam tiga bulan, 200 pemilik kos memakainya dan keterlambatan bayar turun 40%."],2,"Bukti berupa angka nyata, bukan keyakinan pribadi."],
+  ["Kalimat 4 — Permintaan",["Sekian dan terima kasih.","Kami mencari mitra untuk memperluas ke Banyumas. Boleh kami presentasikan lebih lengkap minggu depan?","Silakan kalau ada pertanyaan."],1,"Elevator pitch berhasil bila pendengar mau bicara lebih lanjut."]]}
+];
+const ranks=[[0,"Magang"],[40,"Konsultan Junior"],[75,"Konsultan Senior"],[100,"Kepala Agensi"]];
+const MAX=M.reduce((s,m)=>s+m.items.length*10,0);
+let S;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{const r=a.map((x,i)=>i);for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const pct=()=>Math.round(S.score/MAX*100);
+const rank=()=>ranks.filter(r=>pct()>=r[0]).pop()[1];
+function fresh(){return{m:0,i:0,score:0,ms:[0,0,0,0,0,0],picked:null,perm:shuf(M[0].items),seq:[],checked:false,started:false,done:false}}
+
+function hud(){
+ $("hm").textContent=Math.min(S.m+1,6);$("hs").textContent=S.score;$("hr").textContent=rank();
+ $("track").innerHTML=M.map((_,i)=>`<div class="${S.done||i<S.m?"done":i===S.m?"on":""}"></div>`).join("");
+}
+function render(){
+ hud();const st=$("stage");
+ if(!S.started){st.innerHTML=`<p class="kick">Cara bermain</p><h2>Siap bekerja di agensi?</h2><p class="lead">Ada enam misi. Setiap jawaban benar bernilai 10 poin, dan setiap jawaban disertai pembahasan. Di kelas, game ini bisa ditayangkan di proyektor: mahasiswa menjawab bersama dengan mengangkat tangan atau per kelompok.</p><div class="opts">${M.map(m=>`<div class="opt" style="cursor:default"><b>${m.k}:</b> ${m.t}</div>`).join("")}</div><div class="row"><button class="go" id="start">Mulai misi pertama</button></div>`;
+  $("start").onclick=()=>{S.started=true;render();$("stage").focus?.()};return}
+ if(S.done){const p=pct(),n=p>=90?3:p>=65?2:p>=40?1:0;
+  st.innerHTML=`<div class="end"><p class="kick">Hari pertama selesai</p><h2>Jabatanmu: ${rank()}</h2><div class="stars" aria-label="${n} dari 3 bintang">${"★".repeat(n)}${"☆".repeat(3-n)}</div><p class="lead" style="margin:auto">Skor ${S.score} dari ${MAX} (${p}%).</p><div class="recap">${M.map((m,i)=>`<div><span>${m.k}: ${m.t}</span><b>${S.ms[i]}/${m.items.length*10}</b></div>`).join("")}</div><button class="go" id="again">Main lagi</button></div>`;
+  $("again").onclick=()=>{S=fresh();S.started=true;render()};return}
+ const m=M[S.m];
+ let h=`<p class="kick">${m.k} · ${m.type==="order"?"susun urutan":"soal "+(S.i+1)+" dari "+m.items.length}</p><h2>${m.t}</h2><p class="lead">${m.lead}</p>`;
+ if(m.type==="sort"){const it=m.items[S.perm[S.i]];
+  h+=`<div class="card-doc">${esc(it[0])}</div><div class="two"><button class="big b1" data-v="${m.a}" ${S.picked?"disabled":""}>${m.a}</button><button class="big b2" data-v="${m.b}" ${S.picked?"disabled":""}>${m.b}</button></div>`;
+  if(S.picked){const ok=S.picked===it[1];h+=`<div class="fb ${ok?"":"no"}"><b>${ok?"Tepat!":"Belum tepat, jawabannya "+it[1]+"."}</b>${esc(it[2])}</div>`+nextBtn(m)}
+ }else if(m.type==="mc"){const it=m.items[S.i];
+  h+=`<p class="q">${esc(it[0])}</p><div class="opts">${it[1].map((o,j)=>{let c="";if(S.picked!==null){if(j===it[2])c="ok";else if(j===S.picked)c="bad"}return`<button class="opt ${c}" data-j="${j}" ${S.picked!==null?"disabled":""}>${esc(o)}</button>`}).join("")}</div>`;
+  if(S.picked!==null){const ok=S.picked===it[2];h+=`<div class="fb ${ok?"":"no"}"><b>${ok?"Tepat!":"Kurang tepat."}</b>${esc(it[3])}</div>`+nextBtn(m)}
+ }else{const its=m.items;
+  h+=`<div class="opts">${S.perm.map(k=>{const pos=S.seq.indexOf(k);let c="";if(S.checked)c=pos===k?"ok":"bad";return`<button class="opt ${c}" data-k="${k}" ${S.checked||pos>-1?"disabled":""}>${pos>-1?`<span class="n">${pos+1}</span>`:""}${esc(its[k][0])}</button>`}).join("")}</div>`;
+  if(!S.checked)h+=`<div class="row"><button class="ghost" id="reset" ${S.seq.length?"":"disabled"}>Ulangi urutan</button><button class="go" id="check" ${S.seq.length===its.length?"":"disabled"}>Periksa urutan</button><span class="count">${S.seq.length}/${its.length} dipilih</span></div>`;
+  else{const right=S.seq.filter((k,p)=>k===p).length;h+=`<div class="fb ${right===its.length?"":"no"}"><b>${right} dari ${its.length} posisi tepat.</b>Urutan yang benar:<ol style="margin:6px 0 0;padding-left:20px">${its.map(x=>`<li>${esc(x[0].split(":")[0].length<30?x[0].split(":")[0]:x[0].slice(0,60)+"…")} — ${esc(x[1])}</li>`).join("")}</ol></div>`+nextBtn(m,true)}
+ }
+ st.innerHTML=h;bind(m);
+}
+function nextBtn(m,last){const end=last||S.i===m.items.length-1;return`<div class="row"><button class="go" id="next">${end?(S.m===M.length-1?"Lihat hasil akhir":"Lanjut ke misi berikutnya"):"Soal berikutnya"}</button></div>`}
+function add(p){S.score+=p;S.ms[S.m]+=p}
+function bind(m){
+ const st=$("stage");
+ st.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.picked=b.dataset.v;if(S.picked===m.items[S.perm[S.i]][1])add(10);render()});
+ st.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{S.picked=+b.dataset.j;if(S.picked===m.items[S.i][2])add(10);render()});
+ st.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.seq.push(+b.dataset.k);render()});
+ const r=$("reset");if(r)r.onclick=()=>{S.seq=[];render()};
+ const c=$("check");if(c)c.onclick=()=>{S.checked=true;add(S.seq.filter((k,p)=>k===p).length*10);render()};
+ const n=$("next");if(n)n.onclick=()=>{
+  const end=m.type==="order"||S.i===m.items.length-1;
+  if(end){if(S.m===M.length-1)S.done=true;else{S.m++;S.i=0;S.perm=shuf(M[S.m].items);S.seq=[];S.checked=false}}
+  else S.i++;
+  S.picked=null;render();window.scrollTo({top:$("track").offsetTop-10,behavior:"smooth"})};
+}
+function start(d){S=d&&d.perm?d:fresh();render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
